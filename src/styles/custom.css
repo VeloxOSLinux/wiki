@@ -1,20 +1,20 @@
-/* 1. AKZENTFARBEN */
+/* 1. AKZENTFARBEN (#00b0f0 aus dem VeloxOS-Designsystem) */
 :root {
-    --sl-color-accent-low: #002d5a !important; 
-    --sl-color-accent: #0066ff !important;
-    --sl-color-accent-high: #4da3ff !important;
+    --sl-color-accent-low: #082f49 !important;
+    --sl-color-accent: #00b0f0 !important;
+    --sl-color-accent-high: #56ccf7 !important;
 }
 
 /* 2. DARK MODE OPTIMIERUNG */
 :root[data-theme='dark'] {
-    --sl-color-black: #0b0e14 !important; 
-    --sl-color-gray-6: #161b22 !important; 
-    --header-bg: rgba(22, 27, 34, 0.8); 
+    --sl-color-black: #09101e !important;
+    --sl-color-gray-6: #0e1626 !important;
+    --header-bg: rgba(9, 16, 30, 0.85);
 }
 
 /* 3. LIGHT MODE FIX */
 :root[data-theme='light'] {
-    --header-bg: rgba(255, 255, 255, 0.8);
+    --header-bg: rgba(255, 255, 255, 0.88);
 }
 
 /* 4. HEADER & LOGO-FIX */
@@ -22,7 +22,7 @@ header {
     border-bottom: 1px solid var(--sl-color-gray-5) !important;
     backdrop-filter: blur(12px);
     background-color: var(--header-bg) !important;
-    height: 4.5rem !important; /* Fixe Höhe für den Header */
+    height: 4.5rem !important;
 }
 
 .header.sl-flex {
@@ -31,48 +31,44 @@ header {
 }
 
 .site-title img {
-    height: 64px !important;    /* Logo Größe */
+    height: 64px !important;
     width: auto !important;
-    max-height: 64px !important; /* Begrenzung explizit setzen */
+    max-height: 64px !important;
     max-width: none !important;
     object-fit: contain !important;
-    filter: drop-shadow(0 0 8px rgba(0, 102, 255, 0.2));
+    filter: drop-shadow(0 0 8px rgba(0, 176, 240, 0.2));
 }
 
-/* VeloxOS Text neben dem Logo */
 :root[data-theme='dark'] .site-title span {
     color: #ffffff !important;
     font-weight: 700 !important;
 }
 
-/* 5. SOCIAL ICONS (Größer & schöner) */
+/* 5. SOCIAL ICONS */
 .social-icons a svg {
     width: 1.4rem !important;
     height: 1.4rem !important;
-    transition: transform 0.2s ease !important;
+    transition: color 0.2s ease !important;
 }
 
 .social-icons a:hover svg {
     color: var(--sl-color-accent) !important;
-    transform: scale(1.1);
 }
 
-/* 6. BUTTON STYLING */
+/* 6. BUTTON STYLING (Ruhig ohne Aufspringen) */
 .sl-link-button {
-    transition: all 0.2s ease-in-out !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
     border-radius: 8px !important;
-    padding: 0.8rem 2.5rem !important; 
-    min-width: 180px;
+    padding: 0.75rem 2rem !important;
+    min-width: 170px;
     justify-content: center;
 }
 
 .sl-link-button.primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(0, 102, 255, 0.4);
-    filter: brightness(1.1);
+    filter: brightness(1.08);
 }
 
-.sl-link-button.secondary, 
+.sl-link-button.secondary,
 .sl-link-button.minimal {
     background-color: rgba(128, 128, 128, 0.1) !important;
     color: var(--sl-color-gray-2) !important;
@@ -81,10 +77,9 @@ header {
 
 .sl-link-button.secondary:hover,
 .sl-link-button.minimal:hover {
-    background-color: rgba(128, 128, 128, 0.2) !important;
+    background-color: rgba(128, 128, 128, 0.18) !important;
     border-color: var(--sl-color-accent) !important;
     color: var(--sl-color-white) !important;
-    transform: translateY(-2px);
 }
 
 /* 7. SUCHLEISTE (Pill) */
@@ -95,20 +90,21 @@ site-search button {
 
 /* 8. SIDEBAR & CARDS */
 .sidebar-content a[aria-current="page"] {
-    background-color: rgba(0, 102, 255, 0.1) !important;
+    background-color: rgba(0, 176, 240, 0.1) !important;
     color: var(--sl-color-accent-high) !important;
     border-left: 3px solid var(--sl-color-accent) !important;
 }
 
 .card {
-    background-color: rgba(22, 27, 34, 0.4) !important;
+    background-color: rgba(14, 22, 38, 0.75) !important;
     backdrop-filter: blur(8px);
-    border: 1px solid var(--sl-color-gray-5) !important;
+    border: 1px solid rgba(125, 211, 252, 0.1) !important;
+    transition: border-color 0.2s ease, background-color 0.2s ease !important;
 }
 
 .card:hover {
-    transform: translateY(-5px);
-    border-color: var(--sl-color-accent) !important;
+    background-color: rgba(21, 34, 58, 0.85) !important;
+    border-color: rgba(125, 211, 252, 0.22) !important;
 }
 
 /* 9. SCROLLBAR */
