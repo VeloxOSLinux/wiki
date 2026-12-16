@@ -1,33 +1,33 @@
 ---
 title: Roadmap 2026/2027
-description: VeloxOS development is evolving. We have pivoted our architectural core from standard snapshot models to a fully reproducible, declarative system based on NixOS and Flakes.
+description: VeloxOS is evolving with a fresh rebrand and a move toward a clean, reliable Fedora base.
 ---
 
-VeloxOS development is evolving. We have pivoted our architectural core from standard snapshot models to a fully reproducible, declarative system based on NixOS and Flakes. Below are the primary milestones we are currently focusing on.
+VeloxOS development is moving forward with a clear focus on simplicity, stability, and a dependable **Fedora** base. Earlier experiments helped shape what matters in daily use — below is how the current direction is structured.
 
-### 🚀 Phase 1: Legacy Core & Concept (Winter 2025/2026)
-* **Arch / Cachy Base Evaluation**
-- [x] Independent Repository Prototypes
-- [x] Performance Profiling & Kernel Synergy Assessments
-- [x] Initial Project Branding & Web Presence
+### Phase 1: Early Concepts & Rebrand Foundation (2025 – Autumn 2026)
+- **Early Explorations & Branding**
+  - Initial ideas, workflows, and early prototypes across different approaches
+  - Early project identity and web presence
+  - Lessons learned around maintainability and everyday usability
 
-> 📍 **Infrastructure baseline completed.** Core insights led to the modern declarative shift.
-
----
-
-### 🎨 Phase 2: The Declarative Pivot (Spring / Summer 2026) — *In Progress*
-* **NixOS Core & Flakes Transition**
-- [x] Custom NixOS Base Profile & System Flakes Blueprint
-- [/] Niri Wayland Compositor Integration & Layout Design *(Active)*
-- [ ] Reproducible Velox-Prompt & Shell Environments via Home-Manager
-
-> 📍 **Milestone:** Internal Technical Preview & Configuration Specs
+> **Baseline completed.** Early iterations clarified the need for a calmer, more reliable foundation.
 
 ---
 
-### 🛠 Phase 3: Gaming & Ecosystem Modules (Autumn / Winter 2026) — *Planned*
-* **Performance Tuning Out-of-the-Box**
-- [ ] Declarative Gaming Modules (Steam, ProtonUp-Qt, Custom Scopes)
-- [ ] Automated Memory Tuning, ZRAM Allocations & Low-Latency Kernel Toggles
+### Phase 2: Move to Fedora & Rebrand Rollout (Winter 2026) — *In Progress*
+- **Rebuilding on a Fedora Base**
+  - Restructuring the system foundation around Fedora
+  - Aligning website, structure, and documentation with the new direction
+  - Refining core desktop ergonomics and practical defaults
 
-> 📍 **Milestone:** Public Release Candidate (GitHub Flake Launch)
+> **Milestone:** Clean, consistent foundation & updated project structure
+
+---
+
+### Phase 3: Gaming Polish & First Public Builds (2027) — *Planned*
+- **Everyday & Gaming Readiness**
+  - Practical gaming setup and sensible performance tuning without unnecessary complexity
+  - Clearer documentation and guided setup notes
+
+> **Milestone:** First reliable public previews and documentation milestones
