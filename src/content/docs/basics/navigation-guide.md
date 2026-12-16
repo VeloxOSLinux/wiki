@@ -3,21 +3,25 @@ title: How to navigate the VeloxOS Wiki
 description: Tips for effectively using the VeloxOS wiki documentation
 ---
 
-:::note[Reminder.]
-While this wiki is written with the goal of showing VeloxOS-specific features, much of the content and structure is also applicable to NixOS in general.
+:::note[Reminder]
+This wiki is being updated alongside VeloxOS's move to a Fedora base and the project rebrand. Some sections may still reflect earlier stages or require refinement as details take shape.
 :::
 
 Here are some tips to help you get the most out of the VeloxOS wiki, including features that are easy to miss.
 
-- **Contribute Feedback:** If you have a suggestion or find an error in the documentation, you can help us improve!
-  - At the bottom of each page, you'll find an `Edit page` button that takes you directly to the corresponding file on GitHub where you can propose changes.
-  - Alternatively, you can open a new issue on our [GitHub repository.](https://github.com/VeloxOSLinux/wiki)
-- **Search is Your First Tool:** Use the search bar at the top of the page to quickly find information related to your configuration, Nix flakes, or system packages.
+- **Contribute Feedback:** If you have a suggestion or spot an inaccuracy in the documentation, feel free to flag it!
+  - At the bottom of each page, you'll find an `Edit page` link that takes you directly to the corresponding file on GitHub where you can propose changes.
+  - Alternatively, you can open an issue on the [GitHub wiki repository](https://github.com/VeloxOSLinux/wiki).
+- **Search is Your First Tool:** Use the search bar at the top of the page to quickly find topics, tools, or system packages.
 - **Navigate with the Sidebars:**
-  - The left sidebar is scrollable and contains the main table of contents for the entire documentation. Use it to explore different sections.
-  - Don't forget the right sidebar. It often contains a helpful overview of the current page's sections, allowing for quick navigation.
+  - The left sidebar contains the main navigation for the documentation so you can move between sections cleanly.
+  - The right sidebar shows an outline of the current page's headings for quick jumps within a guide.
 - **Useful Features:**
-  - Code Blocks: All code blocks have a `Copy to clipboard` button on the top-right for easy copying. This is especially useful for copying Nix configuration snippets or terminal commands.
-    :::note[Sometimes code blocks are used to show example output that doesn't need to be copied.]
-  - Hyperlinks: Keep an eye out for underlined and/or colored text. These are links to other parts of the wiki or external resources for further reading.
-- Pay close attention to notes, tips, warnings, and cautions. They contain important information that can help you avoid common pitfalls and manage your system generations safely.
+  - **Code Blocks:** Code blocks include a `Copy` button in the top-right corner for terminal commands, configuration snippets, or examples.
+
+    :::note
+    Some code blocks show command or log output rather than snippets meant to be copied and run directly.
+    :::
+
+- **Hyperlinks:** Keep an eye out for underlined or accent-colored text linking to related guides, pages, or external resources.
+- **Callouts:** Pay attention to notes, tips, warnings, and cautions — they highlight important caveats, prerequisites, and safer workflows.
