@@ -1,60 +1,50 @@
 ---
 title: VeloxOS Installation
-description: Official step-by-step installation guide.
+description: Step-by-step installation guide for VeloxOS.
 sidebar:
   order: 1
 ---
 
-Since VeloxOS is built on a declarative NixOS foundation, we offer two ways to install the system: the streamlined **Graphical ISO** (recommended for most users) and the **Manual Flake Deployment** (for advanced users and testers).
-
----
-
-## Method A: Using the VeloxOS Live ISO (Recommended)
-
-This method uses the official VeloxOS installation media, featuring a graphical environment and a tailored installer.
-
-### 1. Booting the ISO
-When you boot from your installation media, you will be greeted by the system boot menu (**systemd-boot**). 
-
-1. Select the VeloxOS Live Environment and press Enter.
-2. The system will boot into a minimal graphical session and launch the installer automatically.
-
-:::tip[Note]
-If the live environment prompts you for a password or autologin fails, use `veloxos` as the credential.
+:::note[Work in Progress]
+VeloxOS is actively moving to a **Fedora** base. Some installation steps, defaults, and tools described here may still evolve as builds mature.
 :::
 
-### 2. Using the Installer
-The graphical installer will guide you through the process:
-
-1. **Language & Region:** Confirm your local settings and keyboard layout.
-2. **Partitions:** 
-   * Since VeloxOS utilizes automated **zRAM configuration** for high-performance memory compression, a physical swap partition is completely optional.
-   * Select **"Erase Disk"** and choose **"No Swap"** unless you explicitly require Hibernation (Suspend-to-Disk).
-3. **Users:** Create your primary user account and set your secure password.
-4. **Summary:** Review your configuration and click **Install**. The installer will now deploy the declarative VeloxOS environment to your drive.
+VeloxOS is being rebuilt on a **Fedora** foundation. Below is the standard path using the Live ISO, alongside an overview of early/custom setup notes while the new builds take shape.
 
 ---
 
-## Method B: Manual Flake Deployment (Advanced / Alpha)
+## 1. Booting the VeloxOS Live ISO
 
-If you prefer to install from a stock NixOS minimal ISO, or if you are testing early developer builds, you can bootstrap VeloxOS directly from our GitHub repository.
+When booting from your installation media:
 
-### 1. Prepare Your Drive
-Boot into any NixOS Live ISO, configure your internet connection, partition your drive, and mount it to `/mnt` (e.g., your root partition to `/mnt` and your EFI boot partition to `/mnt/boot`).
+1. Select the **VeloxOS Live Environment** from the boot menu and press **Enter**.
+2. The system starts into the desktop session.
 
-### 2. Generate Hardware Config
-NixOS needs to detect your specific hardware layout before building the system:
-```bash
-nixos-generate-config --root /mnt
-```
+:::tip[Credentials]
+If the live session asks for credentials or autologin is skipped, check the current build notes or use `veloxos` where prompted.
+:::
 
-### 3. Install via VeloxOS Flake
-Run the installation command pointing directly to our system Flake. The installer will fetch the configuration, apply our performance kernels, and build your Niri environment out-of-the-box:
-```bash
-nixos-install --flake github:VeloxOSLinux/veloxos-config#default
-```
+---
 
-### Post-Installation
-Once either installation method finishes successfully, reboot your computer and remove the installation media.
+## 2. Installing the System
 
-Upon first boot, you will be greeted by systemd-boot, leading you straight into your fresh, performance-optimized VeloxOS desktop. Your system generations are now managed safely and atomically!
+The graphical installer guides you through the core setup:
+
+1. **Language & Keyboard:** Select your preferred language, region, and keyboard layout.
+2. **Storage & Partitioning:** Choose your target drive and partitioning layout according to your needs (for example, keeping a clean root layout or configuring swap/zRAM as appropriate for your setup).
+3. **User Account:** Create your user account and set a strong password.
+4. **Installation:** Confirm your choices and start the installation. Wait until the installer finishes without powering off early.
+
+---
+
+## 3. Custom & Early Build Workflows
+
+While the Fedora-based architecture is being finalized, custom ISO builds and repository tooling are being refined iteratively rather than relying on older NixOS Flakes or system generations. Exact commands and repository paths will be documented clearly once public builds are ready.
+
+---
+
+## Post-Installation
+
+1. Reboot the system and remove the installation media when prompted.
+2. Log in with your user account and check for available system updates.
+3. Review your preferred desktop settings, display scaling, and applications so the system fits your daily workflow.
