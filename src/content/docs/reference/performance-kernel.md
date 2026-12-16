@@ -1,46 +1,46 @@
 ---
 title: Performance & Tuning
-description: Understanding the Linux Zen Kernel, automated zRAM, and custom system tweaks in VeloxOS.
+description: Practical notes on responsiveness, memory handling, and system tuning for a Fedora-based VeloxOS setup.
 sidebar:
   order: 2
 ---
 
-VeloxOS is engineered for desktop responsiveness and out-of-the-box gaming performance. Instead of relying on complex hardware-specific repositories, we achieve maximum speed through a hand-picked performance kernel, automated memory tuning, and declarative system-level tweaks.
+:::note[Work in Progress]
+VeloxOS is transitioning to a **Fedora** base. Specific tuning defaults, kernel choices, and configuration paths are being refined as builds mature.
+:::
+
+VeloxOS aims for a responsive desktop and dependable day-to-day performance without unnecessary overhead. Rather than stacking experimental tweaks on top of each other, the focus is on a clean **Fedora** foundation and sensible, practical defaults.
 
 ---
 
-## 🐧 The Linux Zen Kernel
+## Responsiveness & Kernel Defaults
 
-At the core of VeloxOS is the **Linux Zen Kernel**, a collaborative effort of kernel hackers to provide the best possible Linux kernel for everyday desktop usage, multimedia, and gaming.
+A solid base kernel and clean scheduling keep everyday desktop tasks and games feeling smooth without constant manual intervention.
 
-### Key Performance Benefits:
-* **Low-Latency Scheduling:** Tuned for high responsiveness, ensuring your desktop and inputs stay buttery smooth even under heavy CPU or background render loads.
-* **Optimized BBR Congestion Control:** Pre-configured network scheduling to improve download stability and reduce latency in online multiplayer games.
-* **Preemption Model:** Uses a fine-tuned preemptive model (`PREEMPT`) designed specifically to minimize micro-stutters (1% lows) in gaming workloads.
-
----
-
-## 🧠 Automated zRAM Configuration
-
-Traditional swap partitions on physical drives are slow and can cause massive system stutters when your RAM fills up. VeloxOS completely bypasses this by implementing automated **zRAM** out-of-the-box.
-
-### How it works:
-Instead of writing temporary data to your SSD or HDD, VeloxOS creates a compressed block device directly inside your RAM. 
-
-* **High Compression Ratio:** Data moved to swap is compressed on-the-fly using ultra-fast algorithms (like `zstd`).
-* **Zero Disk Bottlenecks:** Because everything happens at RAM speeds, your system remains perfectly responsive even when multi-tasking heavily or running memory-intensive games.
-* **SSD Longevity:** By avoiding constant write cycles to a physical drive, zRAM extends the lifespan of your storage hardware.
+* **Predictable baseline:** Fedora's standard kernel already provides a well-tested, up-to-date foundation for modern hardware, desktop sessions, and gaming workloads.
+* **Focused adjustments:** Where specific tuning makes sense, changes should stay clear and reversible rather than introducing fragile edge cases.
+* **Balanced trade-offs:** Responsiveness matters most when it does not come at the cost of stability or straightforward maintenance.
 
 ---
 
-## 🛠 Custom Built-in Kernel Tweaks
+## Memory & zRAM
 
-We have analyzed popular performance distributions and integrated their best system-level optimizations directly into the VeloxOS configuration. These are applied automatically at boot via our central Nix modules:
+When physical memory fills up under heavy multitasking or demanding games, compressed swap in memory helps keep the system responsive compared to slow disk swap alone.
 
-* **Optimized `sysctl` Parameters:** Fine-tuned memory management (`vm.max_map_count` is set high by default to ensure perfect compatibility with heavy Steam/Proton titles like *Star Citizen* or *Cyberpunk 2077*).
-* **Improved File Descriptor Limits:** Increased system resources for wine/proton prefixes, preventing random game crashes during long sessions.
-* **Split Lock Mitigations:** Disabled by default to prevent sudden performance drops and stuttering in specific modern gaming engines.
+* **Faster recovery under pressure:** Compressing swapped pages in RAM avoids waiting on slower storage I/O during sudden memory spikes.
+* **Less wear on storage:** Keeping temporary swap activity off your SSD or NVMe drive reduces unnecessary write cycles.
+* **Practical sizing:** Choose zRAM size and swap settings to fit your actual RAM capacity and workload rather than relying on one-size-fits-all extremes.
 
-:::tip[Declarative Tuning]
-Want to add your own custom kernel parameters or tweak a specific sysctl value? Since VeloxOS is declarative, you don't hunt down obscure configuration files. Simply append them to your `modules/performance.nix` file and rebuild your system!
+---
+
+## System & Gaming Tuning
+
+Keep system-level adjustments deliberate and documented so you always know what is active on your machine.
+
+* **Only change what you need:** Start with clean defaults first, and add specific `sysctl` adjustments, launch options, or performance tools only when a workload or game actually benefits from them.
+* **Keep notes in one place:** Document any custom parameters or overrides in your own workspace notes so they are easy to reproduce or roll back later.
+* **Verify after changes:** Test stability and behavior after adjusting system parameters so subtle issues are caught early.
+
+:::tip[Practical Approach]
+When experimenting with performance tweaks or gaming configurations, change one setting at a time and note what you changed — it makes troubleshooting far faster if something behaves unexpectedly.
 :::
